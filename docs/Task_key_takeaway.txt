@@ -1,0 +1,12 @@
+grep
+grep searches for text inside files. It is useful for finding specific words or patterns in logs (e.g., searching for “ERROR”).
+
+chown
+chown changes the owner and group of a file. In this task, it was used to change the owner of confidential.txt to root.
+
+usermod
+usermod modifies an existing user account. It was used to add guest1 to the sudo group.
+
+What I learned about confidential.txt
+After changing the ownership to root and setting permissions to 600, the file could no longer be read by the normal user 
+forensic01. Even though the user has sudo privileges, they must use sudo to access files owned by root. This shows the importance of file ownership and permissions in Linux security.

@@ -1,0 +1,55 @@
+# Create new user forensic01 with home directory, bash shell, and sudo group
+sudo useradd -m -s /bin/bash -G sudo forensic01
+
+# Set password for forensic01
+sudo passwd forensic01
+
+# Switch to the forensic01 user
+su - forensic01
+
+# Create logs directory
+mkdir -p /home/forensic01/logs
+
+# Create sample log file with mock data (using echo)
+echo "2024-12-21 10:00:01 INFO user01 logged in successfully" > sys_events.log
+echo "2024-12-21 10:02:30 ERROR root failed to start service" >> sys_events.log
+# ... (add the rest of your echo lines)
+
+# Search for ERROR in the log file
+grep "ERROR" sys_events.log
+
+# Search for root or user01
+grep -E "root|user01" sys_events.log
+
+# Pipe grep results to less for viewing
+grep "ERROR" sys_events.log | less
+
+# Save ERROR lines to a file
+grep "ERROR" sys_events.log > error_report.txt
+
+# Append lines mentioning root or user01 to error_report.txt
+grep -E "root|user01" sys_events.log >> error_report.txt
+
+# Show first 5 and last 5 lines
+head -5 sys_events.log
+tail -5 sys_events.log
+
+# View entire log
+cat sys_events.log
+
+# Create confidential file and set permissions
+touch confidential.txt
+chmod 600 confidential.txt
+
+# Change ownership to root
+sudo chown root:root confidential.txt
+
+# Create temporary users
+sudo useradd -m -s /bin/bash guest1
+sudo useradd -m -s /bin/bash guest2
+
+# Add guest1 to sudo group
+sudo usermod -aG sudo guest1
+
+# Delete guest2 and home directory
+sudo userdel -r guest2

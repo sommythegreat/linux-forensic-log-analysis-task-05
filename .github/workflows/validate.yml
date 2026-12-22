@@ -1,0 +1,18 @@
+name: Validate Linux Task 03
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify structure and Bash syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n scripts/*.sh
+          bash scripts/verify-repository.sh
